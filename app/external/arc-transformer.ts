@@ -208,6 +208,17 @@ function transformArcItemToFolderItem(
   if ("itemContainer" in item.data) return null;
   if ("sharedObject" in item.data) return null;
 
+  // Arc Notes have no public URL or content in the share; keep them as
+  // URL-less entries so the folder structure stays intact.
+  if ("arcDocument" in item.data) {
+    return {
+      id: item.id,
+      name: item.title || "Untitled Note",
+      type: "tab",
+      url: null,
+    };
+  }
+
   const isTab = "tab" in item.data;
   const isFolder = "list" in item.data;
   const isSplit = "splitView" in item.data;

@@ -51,12 +51,24 @@ const SharedObjectDataSchema = z.object({
 });
 
 /**
+ * An Arc Note (Easel/document). Its content is not part of the share payload.
+ */
+const ArcDocumentDataSchema = z.object({
+  arcDocument: z
+    .object({
+      arcDocumentID: z.uuid().optional(),
+    })
+    .loose(),
+});
+
+/**
  * A union of possible data types for an Arc item.
  */
 const ArcItemDataSchema = z.union([
   z.object({ tab: TabDataSchema }),
   z.object({ list: ListDataSchema }),
   z.object({ splitView: SplitViewDataSchema }),
+  ArcDocumentDataSchema,
   ItemContainerDataSchema,
   SharedObjectDataSchema,
 ]);
