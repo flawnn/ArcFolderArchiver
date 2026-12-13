@@ -219,6 +219,16 @@ function transformArcItemToFolderItem(
     };
   }
 
+  // Easels likewise only carry metadata; the title lives on the easel itself.
+  if ("easel" in item.data) {
+    return {
+      id: item.id,
+      name: item.title || item.data.easel.title || "Untitled Easel",
+      type: "tab",
+      url: null,
+    };
+  }
+
   const isTab = "tab" in item.data;
   const isFolder = "list" in item.data;
   const isSplit = "splitView" in item.data;
@@ -267,7 +277,9 @@ function transformArcItemToFolderItem(
     : undefined;
   const name =
     (isTab
-      ? (item.data as { tab?: { savedTitle?: string } }).tab?.savedTitle
+      ? (item.data as { tab?: { savedTitle?: string } }).tab?.savedTitle ||
+        item.title ||
+        url
       : item.title) || (isTab ? "Untitled Tab" : "Untitled Folder");
 
   const folderItem: FolderItem = {
