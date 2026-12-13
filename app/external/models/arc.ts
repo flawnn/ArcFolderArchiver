@@ -8,7 +8,7 @@ const TabDataSchema = z.object({
   savedMuteStatus: z.string().optional(),
   activeTabBeforeCreationID: z.uuid().optional(),
   savedURL: z.union([z.url(), z.literal("")]),
-  savedTitle: z.string(),
+  savedTitle: z.string().optional(),
   referrerID: z.uuid().optional(),
 });
 
@@ -62,6 +62,18 @@ const ArcDocumentDataSchema = z.object({
 });
 
 /**
+ * An Arc Easel. Its canvas is not part of the share payload.
+ */
+const EaselDataSchema = z.object({
+  easel: z
+    .object({
+      title: z.string().nullable().optional(),
+      easelID: z.uuid().optional(),
+    })
+    .loose(),
+});
+
+/**
  * A union of possible data types for an Arc item.
  */
 const ArcItemDataSchema = z.union([
@@ -69,6 +81,7 @@ const ArcItemDataSchema = z.union([
   z.object({ list: ListDataSchema }),
   z.object({ splitView: SplitViewDataSchema }),
   ArcDocumentDataSchema,
+  EaselDataSchema,
   ItemContainerDataSchema,
   SharedObjectDataSchema,
 ]);
